@@ -1,11 +1,16 @@
 #include<map>
+#include"DataBaseManager.hpp"
 
 class UserRegistration {
 
     private:
-    std::map<std::string, std::string> userdata;
+    DataBaseManager &db_manager;
 
     public :
+    UserRegistration(DataBaseManager &db_manager) : db_manager(db_manager)
+    {
+
+    }
     bool ValidateTheUser(std::string & username);
 
     bool registerTheUser(std::string &username, std::string &password);

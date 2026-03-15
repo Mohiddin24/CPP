@@ -2,6 +2,7 @@
 
 bool UserRegistration::ValidateTheUser(std::string & username)
 {
+   std::map<std::string, std::string>  userdata = db_manager.getuserdata();
    for(auto & name : userdata)
    {
     if (name.first == username)
@@ -10,9 +11,4 @@ bool UserRegistration::ValidateTheUser(std::string & username)
     }
    }
    return false;
-}
-
-bool UserRegistration::registerTheUser(std::string &username, std::string &password)
-{
-  userdata.insert(std::make_pair(username,password));
 }

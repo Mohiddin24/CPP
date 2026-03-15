@@ -3,23 +3,23 @@
 
 int main()
 {
-   UserRegistration data;
-   std ::string name;
-   std::string password;
+DataBaseManager db_manager;
+db_manager.LoadFromDataBase();
 
-   std::cout<<"enter the username\n";
-   std::cin>> name;
+std ::string name;
+std::string password;
 
-   if(data.ValidateTheUser(name))
-   {
-    std::cout<<"hi bro\n";
-   }
-   else {
-    std::cout<<"you are not registered but i will register u now\n";
-    std::cout<<"enter a password\n";
-    std::cin>>password;
-    data.registerTheUser(name,password);
-   }
+std::cout<<"enter the username\n";
+std::cin>> name;
 
+UserRegistration user_register(db_manager);
+
+if(user_register.ValidateTheUser(name))
+{
+    std::cout<<"userfound\n";
+}
+else {
+    std::cout<<"user not found\n";
+}
     
 }
